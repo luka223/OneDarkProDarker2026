@@ -1,4 +1,7 @@
-## One Dark Pro Darker 2026
+<h2>
+  <img src="OneDarkProDarker2026.png" alt="One Dark Pro Darker 2026 logo" width="48" align="absmiddle">
+  One Dark Pro Darker 2026
+</h2>
 
 > A darker variant of [One Dark Pro 2026](https://github.com/bayaraa/OneDarkPro2026) by [Bayaraa](https://github.com/bayaraa), released under the MIT license. This is a fork, not the original theme. If you want the standard One Dark Pro look, install Bayaraa's extension instead.
 
