@@ -138,6 +138,8 @@ def vsixmanifest_data(theme: Any) -> str:
     <InstallationTarget Version="{theme.target_version}" Id="Microsoft.VisualStudio.Enterprise"><ProductArchitecture>arm64</ProductArchitecture></InstallationTarget>
     <InstallationTarget Version="{theme.target_version}" Id="Microsoft.VisualStudio.Pro"><ProductArchitecture>amd64</ProductArchitecture></InstallationTarget>
     <InstallationTarget Version="{theme.target_version}" Id="Microsoft.VisualStudio.Pro"><ProductArchitecture>arm64</ProductArchitecture></InstallationTarget>
+    <InstallationTarget Version="{theme.ssms_target_version}" Id="Microsoft.VisualStudio.Ssms"><ProductArchitecture>amd64</ProductArchitecture></InstallationTarget>
+    <InstallationTarget Version="{theme.ssms_target_version}" Id="Microsoft.VisualStudio.Ssms"><ProductArchitecture>arm64</ProductArchitecture></InstallationTarget>
   </Installation>
   <Dependencies><Dependency Id="Microsoft.Framework.NDP" DisplayName="Microsoft .NET Framework" Version="[4.5,)" /></Dependencies>
   <Prerequisites><Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor" Version="{theme.target_version}" DisplayName="Visual Studio core editor" /></Prerequisites>
@@ -180,6 +182,7 @@ def main() -> int:
         tags = config.get("Tags", ""),
         icon = config.get("Icon", None),
         target_version = "[17.0,19.0)",
+        ssms_target_version = "[21.0,23.0)",
         vsix_file = args.output + ".vsix"
     )
     theme.id = f"{theme.author.replace(' ', '-')}.{theme.identity}"

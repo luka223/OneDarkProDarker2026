@@ -49,7 +49,13 @@ pip install pyyaml
 python build_vsix.py -i OneDarkProDarker2026.yaml -o OneDarkProDarker2026
 ```
 
-This produces `OneDarkProDarker2026.vsix`, which you can install by double-clicking it.
+This produces `OneDarkProDarker2026.vsix`, which you can install by double-clicking it. It targets **Visual Studio 2022 / 2026** (`[17.0,19.0)`) and **SQL Server Management Studio (SSMS) 21 / 22** (`[21.0,23.0)`) on both `amd64` and `arm64`.
+
+If double-clicking does not show SSMS 22 in the VSIX Installer prompt, install it directly with SSMS's `VSIXInstaller.exe`:
+
+```powershell
+& "C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\VSIXInstaller.exe" OneDarkProDarker2026.vsix
+```
 
 ### Releases
 

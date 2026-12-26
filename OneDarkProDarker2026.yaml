@@ -1,12 +1,12 @@
 Name: One Dark Pro Darker 2026
 Identity: OneDarkProDarker2026Theme
-Version: 1.1.1
+Version: 1.2.0
 GUID: dfd30456-3986-4e15-92e6-6b76c2a17a67
 BaseGUID: 1ded0138-47ce-435e-84ef-9ec1f439b749
 
 Author: luka223
-Description: A darker variant of One Dark Pro 2026 by Bayaraa (MIT fork) for Visual Studio 2026. Darker editor and side panes, near-white fields, properties and constants.
-Tags: Dark, Darker, One Dark, VS2026
+Description: A darker variant of One Dark Pro 2026 by Bayaraa (MIT fork) for Visual Studio 2026 and SSMS 22. Darker editor and side panes, near-white fields, properties and constants.
+Tags: Dark, Darker, One Dark, VS2026, SSMS, SSMS22
 Icon: OneDarkProDarker2026.png
 
 Sections:
@@ -2009,7 +2009,7 @@ Sections:
     Text: [05x00000000, "#cecece"]
     SQL Stored Procedure: [05x00000000, "#b3725b"]
     SQL System Table: [05x00000000, "#b9e873"]
-    SQL System Function: [05x00000000, "#c975d5"]
+    SQL System Function: [05x00000000, "#61afef"]
     SQL Operator: [05x00000000, "#818181"]
     SQL String: [05x00000000, "#cb4141"]
     SQLCMD Command: ["#484848", "#bdbdbd"]
