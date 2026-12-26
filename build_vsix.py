@@ -122,7 +122,8 @@ def content_types_xml_data() -> str:
 
 def vsixmanifest_data(theme: Any) -> str:
     return f"""
-<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
+<?xml version="1.0" encoding="utf-8"?>
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
   <Metadata>
     <Identity Id="{theme.id}" Version="{theme.version}" Language="en-US" Publisher="{theme.author}" />
     <DisplayName>{theme.name}</DisplayName>
@@ -165,8 +166,11 @@ def get_random_ext_dir(guid: str) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser(description="Build VS theme from YAML config file")
     ap.add_argument("-i", "--input", required=True, help="YAML config file")
-    ap.add_argument("-o", "--output", required=True, help="VSIX theme file name")
+    ap.add_argument("-o", "--output", help="VSIX theme file name (legacy direct zip mode)")
+    ap.add_argument("--stage", help="Stage extension.pkgdef, source.extension.vsixmanifest, and LICENSE.txt for MSBuild/VSSDK packaging")
     args = ap.parse_args()
+    if not args.output and not args.stage:
+        ap.error("Either -o/--output or --stage is required")
 
     with open(args.input, "r", encoding="utf-8") as f:
         config = yaml.safe_load(f)
@@ -183,10 +187,27 @@ def main() -> int:
         icon = config.get("Icon", None),
         target_version = "[17.0,19.0)",
         ssms_target_version = "[21.0,23.0)",
-        vsix_file = args.output + ".vsix"
+        vsix_file = (args.output + ".vsix") if args.output else ""
     )
     theme.id = f"{theme.author.replace(' ', '-')}.{theme.identity}"
     theme.extension_dir = get_random_ext_dir(theme.guid)
+
+    if args.stage:
+        stage_dir = Path(args.stage)
+        stage_dir.mkdir(parents=True, exist_ok=True)
+        if theme.icon:
+            icon_path = Path(theme.icon)
+            if icon_path.exists():
+                theme.icon = icon_path.name
+            else:
+                print(f"'{theme.icon}' doesn't exist! building without icon.")
+                theme.icon = None
+        (stage_dir / "extension.pkgdef").write_text(pkgdef_data(theme, get_elem(config, "Sections")), encoding="utf-8")
+        (stage_dir / "source.extension.vsixmanifest").write_text(vsixmanifest_data(theme), encoding="utf-8")
+        shutil.copy(Path(__file__).with_name("LICENSE"), stage_dir / "LICENSE.txt")
+        print(f"Staged VSIX inputs into '{stage_dir}'.")
+        if not args.output:
+            return 0
     
     with tempfile.TemporaryDirectory(dir='.') as tmp_dir:
         files: List[Path] = []

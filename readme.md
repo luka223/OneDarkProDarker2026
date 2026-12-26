@@ -45,14 +45,15 @@ The side panes are one step darker than the editor, so the code area stands out 
 
 ## Building from source
 
-The theme is defined in a single YAML file and packaged with the Python build script inherited from the original project. You need **Python 3.8+** and **PyYAML**:
+The theme is defined in a single YAML file. Python compiles the YAML into `extension.pkgdef` and `source.extension.vsixmanifest`, and MSBuild packages the final `.vsix` using `Microsoft.VSSDK.BuildTools` 18.x (required by Visual Studio Marketplace). You need **Python 3.8+**, **PyYAML**, and **Visual Studio / MSBuild**:
 
-```sh
+```powershell
 pip install pyyaml
-python build_vsix.py -i OneDarkProDarker2026.yaml -o OneDarkProDarker2026
+python build_vsix.py -i OneDarkProDarker2026.yaml --stage build/generated
+msbuild OneDarkProDarker2026.csproj -t:Restore,Build -p:Configuration=Release
 ```
 
-This produces `OneDarkProDarker2026.vsix`, which you can install by double-clicking it. It targets **Visual Studio 2022 / 2026** (`[17.0,19.0)`) and **SQL Server Management Studio (SSMS) 21 / 22** (`[21.0,23.0)`) on both `amd64` and `arm64`.
+This produces `OneDarkProDarker2026.vsix` in the repository root, which you can install by double-clicking it. It targets **Visual Studio 2022 / 2026** (`[17.0,19.0)`) and **SQL Server Management Studio (SSMS) 21 / 22** (`[21.0,23.0)`) on both `amd64` and `arm64`.
 
 If double-clicking does not show SSMS 22 in the VSIX Installer prompt, install it directly with SSMS's `VSIXInstaller.exe`:
 
