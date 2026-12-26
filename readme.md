@@ -33,10 +33,13 @@ The side panes are one step darker than the editor, so the code area stands out 
 ---
 
 ## Screenshots
-
+### Visual Studio 2026
 ![C# in One Dark Pro Darker 2026](doc/screenshot-cs.png)
 
 ![C++ in One Dark Pro Darker 2026](doc/screenshot-cpp.png)
+
+### SSMS 22
+![SQL in One Dark Pro Darker 2026 in SSMS 22](doc/screenshot-ssms.png)
 
 ---
 
