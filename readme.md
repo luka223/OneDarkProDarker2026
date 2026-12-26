@@ -50,7 +50,7 @@ The theme is defined in a single YAML file. Python compiles the YAML into `exten
 ```powershell
 pip install pyyaml
 python build_vsix.py -i OneDarkProDarker2026.yaml --stage build/generated
-msbuild OneDarkProDarker2026.csproj -t:Restore,Build -p:Configuration=Release
+msbuild OneDarkProDarker2026.csproj -restore -t:Build -p:Configuration=Release
 ```
 
 This produces `OneDarkProDarker2026.vsix` in the repository root, which you can install by double-clicking it. It targets **Visual Studio 2022 / 2026** (`[17.0,19.0)`) and **SQL Server Management Studio (SSMS) 21 / 22** (`[21.0,23.0)`) on both `amd64` and `arm64`.
